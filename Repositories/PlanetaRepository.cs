@@ -7,9 +7,9 @@ namespace Planetas_MVC.Repositories
 {
     public class PlanetaRepository
     {
-        private readonly PlanetaDBContext _context;
+        private readonly PlanetasDBContext _context;
 
-        public PlanetaRepository(PlanetaDBContext context)
+        public PlanetaRepository(PlanetasDBContext context)
         {
             _context = context;
         }
@@ -18,5 +18,23 @@ namespace Planetas_MVC.Repositories
         {
             return _context.Planeta.ToList();
         }
+
+        public void Adicionar(Planeta p)
+        {
+            _context.Planeta.Add(p);
+            _context.SaveChanges();
     }
+
+     public void Remover(int id)
+        {
+            var planeta = _context.Planeta.FirstOrDefault(p => p.Id == id);
+        
+        if (planeta == null) return;
+
+        _context.Planeta.Remove(planeta);
+        _context.SaveChanges();
+        
+        }
+}
+
 }

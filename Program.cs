@@ -7,15 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddDbContext<PlanetaDBContext>(options => 
-   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<PlanetasDBContext>(options => 
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// var cs = builder.Configuration.GetConnectionString("DefaultConnection");
-// Console.WriteLine('\n' + cs + '\n');
-
-
-builder.Services.AddScoped<PlanetasRepository>();
-
+builder.Services.AddScoped<PlanetaRepository>();
 
 var app = builder.Build();
 
@@ -23,7 +18,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -36,8 +30,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Planeta}/{action=Index}")
+    pattern: "{controller=Planeta}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

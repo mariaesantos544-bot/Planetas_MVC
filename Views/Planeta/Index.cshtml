@@ -1,0 +1,73 @@
+<body>
+    <h1>Planetas</h1>
+    <p>Total de Planetas: @ViewBag.TotalPlanetas</p>
+
+
+
+    <a asp-controller="Planeta" asp-action="Cadastro">Novo planeta</a>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Distância do Sol</th>
+                <th>Quantidade de Luas</th>
+                <th>Possui Anéis</th>
+                <th>Data Descoberta</th>
+                <th>Data de Cadastro</th>
+                <th>Ações</th>
+
+            </tr>
+        </thead>
+        <tbody>
+
+            @*
+           <tr>
+            @foreach(Planeta p in Model)
+
+
+            }
+               <td>Mercúrio:</td>
+               <td>O menor planeta do Sistema Solar e o mais próximo do Sol.</td>
+               <td>57.91</td>
+               <td>0</td>
+               <td>Não</td>
+               <td>1631-11-07</td>
+               <td>
+                   <button>Excluir</button>
+               </td>
+           </tr>*@
+
+            @foreach (Planeta p in Model)
+            {
+                <tr>
+                    <td>@p.Nome</td>
+                    <td>@p.Descricao</td>
+                    <td>@p.DistanciaSol</td>
+                    <td>@p.QuantidadeLuas</td>
+                    <td>@p.PossuiAneis</td>
+                    <td>@p.DataDescoberta</td>
+                    <td>@p.DataCadastro</td>
+
+                    <td>
+
+                        <form asp-controller="Planeta" asp-action="Deletar" Method="post"
+                              onsubmit="return confirm('Deseja realmente excluir?');">
+
+                            <input type="hidden" value="@p.Id" name="id">
+
+                        <button type="submit">Excluir</button>
+                    </form>
+
+                    </td>
+
+                </tr>
+
+            }
+
+
+        </tbody>
+    </table>
+</body>
